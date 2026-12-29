@@ -1,0 +1,1691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171713">
+
+<title>EMBER & OAK | Modern Dining Experience</title>
+
+<meta name="description" content="Discover Ember & Oak, a welcoming restaurant offering thoughtfully prepared food and memorable dining experiences.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EMBER &amp; OAK">
+<meta property="og:url" content="">
+<link rel="canonical" href="">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171713'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' font-size='35' fill='%23d6ad72' font-family='Georgia'%3EE%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="EMBER & OAK | Modern Dining">
+<meta property="og:description" content="Discover the art of dining.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200">
+
+<style>
+:root {
+  --bg:#171713;
+  --panel:#22211c;
+  --panel2:#1b1a16;
+  --gold:#d6ad72;
+  --cream:#f5eee2;
+  --muted:#b8b0a2;
+  --border:#403b31;
+  --green:#91bd83;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  background:var(--bg);
+  color:var(--cream);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+
+body.no-scroll {
+  overflow:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {
+  -webkit-tap-highlight-color:transparent;
+}
+
+img {
+  max-width:100%;
+}
+
+.container {
+  width:min(1100px,86%);
+  margin:auto;
+}
+
+header {
+  min-height:76px;
+  padding:14px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+
+.logo {
+  font:normal 22px Georgia,serif;
+  letter-spacing:3px;
+  white-space:nowrap;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+nav a {
+  color:#ddd3c4;
+  font-size:13px;
+  transition:.2s;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+.nav-button {
+  background:var(--gold);
+  color:#171713;
+  padding:10px 17px;
+  font-weight:bold;
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  color:white;
+  border:1px solid #777;
+  padding:7px 12px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.hero {
+  min-height:570px;
+  display:flex;
+  align-items:center;
+  padding:75px 9%;
+  background:
+  linear-gradient(90deg,rgba(15,14,11,.94),rgba(15,14,11,.25)),
+  url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600")
+  center/cover;
+}
+
+.hero-content {
+  max-width:620px;
+}
+
+.eyebrow,.section-label {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+h1,h2,h3 {
+  font-family:Georgia,serif;
+}
+
+h1 {
+  font-size:clamp(45px,8vw,80px);
+  line-height:1.08;
+  font-weight:normal;
+  margin-bottom:22px;
+}
+
+.hero p {
+  max-width:450px;
+  color:#e0d8ca;
+  margin-bottom:30px;
+}
+
+.button {
+  display:inline-block;
+  background:var(--gold);
+  color:#171713;
+  padding:14px 23px;
+  font-weight:bold;
+  font-size:13px;
+  border:1px solid var(--gold);
+  cursor:pointer;
+  transition:.2s;
+  text-align:center;
+}
+
+.button:hover {
+  background:#f0d0a0;
+  transform:translateY(-2px);
+}
+
+.button-outline {
+  background:transparent;
+  color:var(--gold);
+}
+
+section {
+  padding:85px 9%;
+}
+
+h2 {
+  font-size:clamp(32px,5vw,46px);
+  line-height:1.2;
+  font-weight:normal;
+  margin-bottom:18px;
+}
+
+.description {
+  color:var(--muted);
+  max-width:590px;
+}
+
+.menu-filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:30px;
+}
+
+.filter-btn {
+  border:1px solid var(--border);
+  color:var(--cream);
+  background:transparent;
+  padding:10px 18px;
+  cursor:pointer;
+  font-size:13px;
+  border-radius:2px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#171713;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:30px;
+}
+
+.menu-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  overflow:hidden;
+  transition:.25s;
+}
+
+.menu-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+
+.menu-card.hidden {
+  display:none;
+}
+
+.menu-image-wrap {
+  position:relative;
+}
+
+.menu-card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+
+.food-tag {
+  position:absolute;
+  top:12px;
+  left:12px;
+  padding:4px 9px;
+  background:#171713e8;
+  font-size:10px;
+  color:var(--green);
+  border:1px solid var(--green);
+}
+
+.menu-info {
+  padding:22px;
+}
+
+.menu-info h3 {
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.menu-info p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.price {
+  display:block;
+  color:var(--gold);
+  margin-top:15px;
+  font-size:16px;
+}
+
+.about {
+  background:var(--panel);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+
+.about img {
+  width:100%;
+  height:350px;
+  object-fit:cover;
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:30px;
+}
+
+.gallery-item {
+  border:0;
+  padding:0;
+  background:transparent;
+  overflow:hidden;
+  cursor:zoom-in;
+}
+
+.gallery-item img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  transition:transform .3s;
+}
+
+.gallery-item:hover img {
+  transform:scale(1.05);
+}
+
+/* GALLERY LIGHTBOX */
+
+.lightbox {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(0,0,0,.94);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:55px 65px;
+}
+
+.lightbox.open {
+  display:flex;
+}
+
+.lightbox img {
+  max-width:100%;
+  max-height:78vh;
+  object-fit:contain;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position:absolute;
+  background:#292820;
+  border:1px solid #777;
+  color:white;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.lightbox-close {
+  top:15px;
+  right:18px;
+}
+
+.lightbox-prev {
+  left:12px;
+}
+
+.lightbox-next {
+  right:12px;
+}
+
+.lightbox-caption {
+  position:absolute;
+  bottom:15px;
+  color:var(--cream);
+  font-size:13px;
+}
+
+/* REVIEWS */
+
+.reviews {
+  background:var(--panel);
+}
+
+.review-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+
+.review-card {
+  border:1px solid var(--border);
+  padding:25px;
+  background:var(--panel2);
+}
+
+.stars {
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.review-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.review-card strong {
+  display:block;
+  margin-top:18px;
+  font-size:13px;
+}
+
+/* RESERVATION */
+
+.reservation {
+  background:var(--panel);
+}
+
+.reservation-form {
+  max-width:760px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  padding:30px;
+  margin-top:30px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.form-group {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.form-group.full {
+  grid-column:1/-1;
+}
+
+.form-group label {
+  font-size:13px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%;
+  padding:13px;
+  color:var(--cream);
+  background:#292820;
+  border:1px solid #514b3e;
+  border-radius:2px;
+  outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:var(--gold);
+}
+
+.form-group textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.form-note {
+  font-size:12px;
+  color:var(--muted);
+  margin:20px 0;
+}
+
+.form-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.form-status {
+  color:var(--gold);
+  margin-top:15px;
+  font-size:13px;
+}
+
+/* FAQ */
+
+.faq {
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-list {
+  margin-top:30px;
+}
+
+.faq-item {
+  border-bottom:1px solid var(--border);
+}
+
+.faq-item summary {
+  cursor:pointer;
+  padding:20px 5px;
+  font-family:Georgia,serif;
+  font-size:18px;
+}
+
+.faq-item summary::marker {
+  color:var(--gold);
+}
+
+.faq-item p {
+  color:var(--muted);
+  padding:0 5px 20px;
+  font-size:14px;
+}
+
+/* LOCATION */
+
+.visit {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  background:var(--panel);
+}
+
+.visit-info {
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+  color:var(--muted);
+}
+
+.visit-info strong {
+  display:block;
+  color:var(--cream);
+}
+
+.directions {
+  display:inline-block;
+  color:var(--gold);
+  margin-top:20px;
+  text-decoration:underline;
+}
+
+.contact {
+  text-align:center;
+}
+
+.contact p {
+  color:var(--muted);
+  margin:12px 0 25px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:28px 7%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* FLOATING WHATSAPP */
+
+[hidden] {
+  display:none!important;
+}
+
+.whatsapp-float {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:25;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#25D366;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:27px;
+  box-shadow:0 4px 18px #0008;
+  border:2px solid #ffffff55;
+}
+
+.whatsapp-float:hover {
+  transform:scale(1.07);
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+@media(max-width:850px) {
+  header {
+    padding:14px 5%;
+  }
+
+  nav {
+    gap:15px;
+  }
+
+  .menu-grid,
+  .review-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:750px) {
+  .menu-toggle {
+    display:block;
+  }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    background:#22211c;
+    padding:22px;
+    flex-direction:column;
+    gap:20px;
+    border-bottom:1px solid var(--border);
+  }
+
+  nav.open {
+    display:flex;
+  }
+
+  .hero {
+    min-height:480px;
+    padding:55px 7%;
+  }
+
+  section {
+    padding:60px 7%;
+  }
+
+  .about,
+  .visit {
+    grid-template-columns:1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .gallery-item img {
+    height:160px;
+  }
+
+  footer {
+    flex-direction:column;
+  }
+}
+
+@media(max-width:520px) {
+  .menu-grid,
+  .review-grid {
+    grid-template-columns:1fr;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .form-group.full {
+    grid-column:auto;
+  }
+
+  .form-actions {
+    flex-direction:column;
+  }
+
+  .form-actions button {
+    width:100%;
+  }
+
+  .reservation-form {
+    padding:20px;
+  }
+
+  .lightbox {
+    padding:55px 45px;
+  }
+
+  .lightbox-prev {
+    left:3px;
+  }
+
+  .lightbox-next {
+    right:3px;
+  }
+
+  .logo {
+    font-size:18px;
+    letter-spacing:2px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo" id="brandName">EMBER & OAK</a>
+
+  <button class="menu-toggle" id="menuToggle"
+    aria-label="Open navigation"
+    aria-expanded="false">☰</button>
+
+  <nav id="navigation">
+    <a href="#menu">Menu</a>
+    <a href="#about">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit Us</a>
+    <a href="#reservation" class="nav-button">Reserve</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">
+      A PLACE FOR GOOD FOOD & GOOD COMPANY
+    </div>
+
+    <h1>Discover the art of dining.</h1>
+
+    <p>
+      Thoughtfully prepared dishes, welcoming spaces
+      and memorable moments. Experience something special.
+    </p>
+
+    <a href="#menu" class="button">EXPLORE OUR MENU</a>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+  <div class="section-label">THE EXPERIENCE</div>
+
+  <h2>Our signature selection.</h2>
+
+  <p class="description">
+    Discover a collection of dishes prepared with care
+    and inspired by a love for great food.
+  </p>
+
+  <div class="menu-filters" role="group" aria-label="Filter menu by category">
+
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">
+      All
+    </button>
+
+    <button class="filter-btn" data-filter="salad" aria-pressed="false">
+      Salads
+    </button>
+
+    <button class="filter-btn" data-filter="main" aria-pressed="false">
+      Main Course
+    </button>
+
+    <button class="filter-btn" data-filter="dessert" aria-pressed="false">
+      Desserts
+    </button>
+
+  </div>
+
+  <div class="menu-grid">
+
+    <article class="menu-card" data-category="salad">
+
+      <div class="menu-image-wrap">
+        <img
+          width="1200" height="800"
+          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"
+          alt="Fresh garden salad"
+          loading="lazy">
+
+        <span class="food-tag">VEGETARIAN</span>
+      </div>
+
+      <div class="menu-info">
+        <h3>Garden Fresh Salad</h3>
+        <p>Fresh greens and seasonal vegetables.</p>
+        <span class="price">₹249</span>
+      </div>
+
+    </article>
+
+    <article class="menu-card" data-category="main">
+
+      <div class="menu-image-wrap">
+        <img
+          width="1200" height="800"
+          src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"
+          alt="Fresh pasta"
+          loading="lazy">
+
+        <span class="food-tag">VEGETARIAN</span>
+      </div>
+
+      <div class="menu-info">
+        <h3>Woodland Pasta</h3>
+        <p>Fresh pasta with herbs and creamy sauce.</p>
+        <span class="price">₹329</span>
+      </div>
+
+    </article>
+
+    <article class="menu-card" data-category="main">
+
+      <div class="menu-image-wrap">
+        <img
+          width="1200" height="800"
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+          alt="Classic burger"
+          loading="lazy">
+
+        <span class="food-tag">SIGNATURE</span>
+      </div>
+
+      <div class="menu-info">
+        <h3>Classic Burger</h3>
+        <p>Our signature burger with fresh ingredients.</p>
+        <span class="price">₹279</span>
+      </div>
+
+    </article>
+
+    <article class="menu-card" data-category="dessert">
+
+      <div class="menu-image-wrap">
+        <img
+          width="1200" height="800"
+          src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+          alt="Chocolate cake"
+          loading="lazy">
+
+        <span class="food-tag">DESSERT</span>
+      </div>
+
+      <div class="menu-info">
+        <h3>Chocolate Delight</h3>
+        <p>Rich chocolate cake with a soft centre.</p>
+        <span class="price">₹199</span>
+      </div>
+
+    </article>
+
+    <article class="menu-card" data-category="salad">
+
+      <div class="menu-image-wrap">
+        <img
+          width="1200" height="800"
+          src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700"
+          alt="Fresh vegetable bowl"
+          loading="lazy">
+
+        <span class="food-tag">VEGETARIAN</span>
+      </div>
+
+      <div class="menu-info">
+        <h3>Garden Bowl</h3>
+        <p>A colourful bowl of fresh ingredients.</p>
+        <span class="price">₹229</span>
+      </div>
+
+    </article>
+
+    <article class="menu-card" data-category="dessert">
+
+      <div class="menu-image-wrap">
+        <img
+          width="1200" height="800"
+          src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700"
+          alt="Creamy dessert"
+          loading="lazy">
+
+        <span class="food-tag">DESSERT</span>
+      </div>
+
+      <div class="menu-info">
+        <h3>Sweet Indulgence</h3>
+        <p>A delightful finish to your dining experience.</p>
+        <span class="price">₹179</span>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- STORY -->
+
+<section class="about" id="about">
+
+  <div>
+    <div class="section-label">OUR STORY</div>
+
+    <h2>More than just a meal.</h2>
+
+    <p class="description">
+      We believe that dining is about bringing people
+      together. Every detail, from the atmosphere to
+      the food, is designed to create a memorable experience.
+    </p>
+  </div>
+
+  <img
+    width="1200" height="800"
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000"
+    alt="Restaurant dining experience"
+    loading="lazy">
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+  <div class="section-label">A VISUAL TASTE</div>
+
+  <h2>Inside our world.</h2>
+
+  <p class="description">
+    A glimpse into our dining atmosphere.
+    Select a photograph to view it larger.
+  </p>
+
+  <div class="gallery-grid">
+
+    <button class="gallery-item"
+      data-image="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400"
+      data-caption="Restaurant interior">
+
+      <img
+        width="1200" height="800"
+          src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700"
+        alt="Restaurant interior"
+        loading="lazy">
+    </button>
+
+    <button class="gallery-item"
+      data-image="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=1400"
+      data-caption="Prepared food">
+
+      <img
+        width="1200" height="800"
+          src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=700"
+        alt="Prepared food"
+        loading="lazy">
+    </button>
+
+    <button class="gallery-item"
+      data-image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400"
+      data-caption="Dining atmosphere">
+
+      <img
+        width="1200" height="800"
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700"
+        alt="Dining atmosphere"
+        loading="lazy">
+    </button>
+
+  </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+
+  <div class="section-label">GUEST EXPERIENCES</div>
+
+  <h2>Words from our guests.</h2>
+
+  <p class="description">
+    These are fictional portfolio examples.
+    Replace them with genuine authorized customer reviews
+    before publishing for a real business.
+  </p>
+
+  <div class="review-grid">
+
+    <article class="review-card">
+      <div class="stars" aria-label="Five stars">★★★★★</div>
+      <p>"A lovely atmosphere and a wonderful dining experience."</p>
+      <strong>Sample Guest 01</strong>
+    </article>
+
+    <article class="review-card">
+      <div class="stars" aria-label="Five stars">★★★★★</div>
+      <p>"Beautiful presentation and a welcoming environment."</p>
+      <strong>Sample Guest 02</strong>
+    </article>
+
+    <article class="review-card">
+      <div class="stars" aria-label="Five stars">★★★★★</div>
+      <p>"A memorable place to spend time with family."</p>
+      <strong>Sample Guest 03</strong>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="reservation">
+
+  <div class="section-label">BOOK YOUR EXPERIENCE</div>
+
+  <h2>Reserve your table.</h2>
+
+  <p class="description">
+    Send us your reservation enquiry through WhatsApp or email.
+  </p>
+
+  <form class="reservation-form" id="reservationForm">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="customerName">Your name *</label>
+        <input
+          id="customerName"
+          type="text"
+          placeholder="Your name"
+          autocomplete="name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="customerPhone">Phone number *</label>
+        <input
+          id="customerPhone"
+          type="tel"
+          placeholder="Your phone number"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength="20"
+          pattern="[+0-9() .-]{7,20}"
+          title="Enter a valid phone number using 7 to 20 digits or phone-number characters."
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="reservationDate">Reservation date *</label>
+        <input
+          id="reservationDate"
+          type="date"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="guestCount">Guests *</label>
+        <select id="guestCount" required>
+          <option value="">Select guests</option>
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5 guests</option>
+          <option>6 guests</option>
+          <option>7 guests</option>
+          <option>8 guests</option>
+          <option>More than 8 guests</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label for="specialRequests">Special requests</label>
+        <textarea
+          id="specialRequests"
+          placeholder="Optional requests"></textarea>
+      </div>
+
+    </div>
+
+    <p class="form-note">
+      Your reservation is not confirmed until the restaurant
+      responds. Review your enquiry before sending.
+    </p>
+
+    <div class="form-actions">
+
+      <button type="submit"
+        class="button"
+        data-channel="whatsapp">
+        SEND VIA WHATSAPP
+      </button>
+
+      <button type="submit"
+        class="button button-outline"
+        data-channel="email">
+        SEND VIA EMAIL
+      </button>
+
+    </div>
+
+    <p id="formStatus"
+      class="form-status"
+      role="status"
+      aria-live="polite"></p>
+
+  </form>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq">
+
+  <div class="section-label">GOOD TO KNOW</div>
+
+  <h2>Frequently asked questions.</h2>
+
+  <div class="faq-list">
+
+    <details class="faq-item">
+      <summary>How can I reserve a table?</summary>
+      <p>
+        Complete the reservation enquiry form and send
+        it using WhatsApp or email.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is my reservation confirmed immediately?</summary>
+      <p>
+        No. The restaurant must respond and confirm
+        availability before your reservation is confirmed.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I make a special request?</summary>
+      <p>
+        Yes. Add your request in the reservation form.
+        The restaurant can respond about availability.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Where can I find the restaurant?</summary>
+      <p>
+        Check the Visit Us section for the restaurant's
+        address and directions.
+      </p>
+    </details>
+
+  </div>
+
+</section>
+
+<!-- VISIT -->
+
+<section class="visit" id="visit">
+
+  <div>
+    <div class="section-label">COME VISIT</div>
+
+    <h2>Find your way to us.</h2>
+
+    <p class="description">
+      We look forward to welcoming you.
+    </p>
+
+    <a
+      class="directions"
+      id="directionsLink"
+      href="https://www.google.com/maps"
+      target="_blank"
+      rel="noopener">
+      GET DIRECTIONS →
+    </a>
+  </div>
+
+  <div>
+
+    <div class="visit-info">
+      <strong>Location</strong>
+      <span id="businessAddress">Your restaurant address</span>
+    </div>
+
+    <div class="visit-info">
+      <strong>Opening hours</strong>
+      <span id="businessHours">Monday – Sunday: 11 AM – 10 PM</span>
+    </div>
+
+    <div class="visit-info">
+      <strong>Contact</strong>
+      <span id="businessPhone">Your business phone number</span>
+    </div>
+
+    <div class="visit-info">
+      <strong>Email</strong>
+      <span id="businessEmail">hello@example.com</span>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="contact">
+
+  <div class="section-label">LET'S CONNECT</div>
+
+  <h2>Your table awaits.</h2>
+
+  <p>We look forward to hearing from you.</p>
+
+  <a href="#reservation" class="button">
+    MAKE AN ENQUIRY
+  </a>
+
+</section>
+
+</main>
+
+<!-- FLOATING WHATSAPP -->
+
+<a
+  class="whatsapp-float"
+  id="whatsappFloat"
+  href="https://wa.me/919876543210"
+  target="_blank"
+  rel="noopener"
+  aria-label="Contact us on WhatsApp"
+  title="Contact us on WhatsApp">
+
+  ☎
+
+</a>
+
+<!-- GALLERY LIGHTBOX -->
+
+<div
+  class="lightbox"
+  id="lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Image gallery">
+
+  <button class="lightbox-close"
+    id="lightboxClose"
+    aria-label="Close gallery">×</button>
+
+  <button class="lightbox-prev"
+    id="lightboxPrev"
+    aria-label="Previous image">‹</button>
+
+  <img id="lightboxImage" src="" alt="" aria-describedby="lightboxCaption">
+
+  <button class="lightbox-next"
+    id="lightboxNext"
+    aria-label="Next image">›</button>
+
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+
+</div>
+
+<footer>
+
+  <span id="footerBrand">
+    EMBER & OAK — DEMONSTRATION WEBSITE
+  </span>
+
+  <span>
+    © <span id="year"></span> All rights reserved.
+  </span>
+
+</footer>
+
+<script>
+
+// ===========================================
+// 1. CENTRAL BUSINESS CONFIGURATION
+// ===========================================
+// Keep demoMode true until every placeholder below has been replaced.
+// Set demoMode to false only after adding the real business details.
+// siteUrl should be the final HTTPS website URL (without a trailing slash).
+
+const BUSINESS = {
+  name: "EMBER & OAK",
+  demoMode: true,
+  whatsapp: "919876543210",
+  email: "hello@example.com",
+  phone: "Your business phone number",
+  address: "Your restaurant address",
+  hours: "Monday – Sunday: 11 AM – 10 PM",
+  mapUrl: "https://www.google.com/maps",
+  siteUrl: ""
+};
+
+const isValidWhatsApp = value => /^\d{8,15}$/.test(String(value || ""));
+const isValidEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || ""));
+const hasConfiguredText = value =>
+  Boolean(value && !/^(your |hello@example\.com)/i.test(String(value).trim()));
+
+const whatsappConfigured = !BUSINESS.demoMode && isValidWhatsApp(BUSINESS.whatsapp);
+const emailConfigured = !BUSINESS.demoMode && isValidEmail(BUSINESS.email);
+
+// ===========================================
+// 2. APPLY BUSINESS INFORMATION + SEO
+// ===========================================
+
+document.title = BUSINESS.name + " | Modern Dining";
+
+document.getElementById("brandName").textContent = BUSINESS.name;
+document.getElementById("footerBrand").textContent =
+  BUSINESS.name + (BUSINESS.demoMode ? " — DEMONSTRATION WEBSITE" : "");
+
+document.getElementById("businessAddress").textContent = BUSINESS.address;
+document.getElementById("businessHours").textContent = BUSINESS.hours;
+document.getElementById("businessPhone").textContent = BUSINESS.phone;
+document.getElementById("businessEmail").textContent = BUSINESS.email;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const directionsLink = document.getElementById("directionsLink");
+const validMapUrl = (() => {
+  try {
+    const parsed = new URL(BUSINESS.mapUrl);
+    return parsed.protocol === "https:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
+})();
+
+if (!BUSINESS.demoMode && validMapUrl && validMapUrl !== "https://www.google.com/maps") {
+  directionsLink.href = validMapUrl;
+} else {
+  directionsLink.href = "#visit";
+  directionsLink.setAttribute("aria-disabled", "true");
+  directionsLink.addEventListener("click", event => event.preventDefault());
+  directionsLink.textContent = "ADD BUSINESS DIRECTIONS BEFORE PUBLISHING";
+}
+
+// Only publish canonical and Open Graph URLs when the real website URL is configured.
+const canonicalUrl = (() => {
+  try {
+    const parsed = new URL(BUSINESS.siteUrl);
+    return parsed.protocol === "https:" ? parsed.href.replace(/\/$/, "") : "";
+  } catch {
+    return "";
+  }
+})();
+
+if (!BUSINESS.demoMode && canonicalUrl) {
+  document.querySelector('link[rel="canonical"]').href = canonicalUrl;
+  document.querySelector('meta[property="og:url"]').content = canonicalUrl;
+
+  // Add truthful Restaurant structured data only after real business details are supplied.
+  if (hasConfiguredText(BUSINESS.address) &&
+      hasConfiguredText(BUSINESS.phone) &&
+      hasConfiguredText(BUSINESS.email)) {
+    const restaurantData = {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": BUSINESS.name,
+      "url": canonicalUrl,
+      "telephone": BUSINESS.phone,
+      "email": BUSINESS.email,
+      "address": BUSINESS.address,
+      "openingHours": BUSINESS.hours
+    };
+
+    const structuredData = document.createElement("script");
+    structuredData.type = "application/ld+json";
+    structuredData.textContent = JSON.stringify(restaurantData);
+    document.head.appendChild(structuredData);
+  }
+}
+
+// ===========================================
+// 3. MOBILE NAVIGATION
+// ===========================================
+
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navigation");
+
+function closeNavigation() {
+  nav.classList.remove("open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Open navigation");
+  toggle.textContent = "☰";
+}
+
+toggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  toggle.textContent = open ? "✕" : "☰";
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeNavigation);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    closeNavigation();
+    toggle.focus();
+  }
+});
+
+// ===========================================
+// 4. MENU CATEGORY FILTERING
+// ===========================================
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const menuCards = document.querySelectorAll(".menu-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+
+    filterButtons.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+
+    menuCards.forEach(card => {
+      const matches = category === "all" || card.dataset.category === category;
+      card.classList.toggle("hidden", !matches);
+    });
+  });
+});
+
+// ===========================================
+// 5. ACCESSIBLE GALLERY LIGHTBOX
+// ===========================================
+
+const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+
+let currentImage = 0;
+let previousFocus = null;
+
+function showImage(index) {
+  if (!galleryItems.length) return;
+
+  currentImage = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[currentImage];
+
+  lightboxImage.src = item.dataset.image;
+  lightboxImage.alt = item.querySelector("img").alt;
+  lightboxCaption.textContent = item.dataset.caption || "";
+}
+
+function openLightbox(index) {
+  if (!galleryItems.length) return;
+
+  previousFocus = document.activeElement;
+  showImage(index);
+  lightbox.classList.add("open");
+  document.body.classList.add("no-scroll");
+  lightboxClose.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox.classList.contains("open")) return;
+
+  lightbox.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+  lightboxImage.removeAttribute("src");
+
+  if (previousFocus && typeof previousFocus.focus === "function") {
+    previousFocus.focus();
+  }
+}
+
+galleryItems.forEach((item, index) => {
+  item.addEventListener("click", () => openLightbox(index));
+});
+
+lightboxPrev.addEventListener("click", () => showImage(currentImage - 1));
+lightboxNext.addEventListener("click", () => showImage(currentImage + 1));
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+lightbox.addEventListener("keydown", event => {
+  if (event.key !== "Tab") return;
+
+  const focusable = Array.from(
+    lightbox.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ).filter(element => element.getClientRects().length > 0);
+
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (!lightbox.classList.contains("open")) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeLightbox();
+  } else if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    showImage(currentImage - 1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    showImage(currentImage + 1);
+  }
+});
+
+// ===========================================
+// 6. RESERVATION ENQUIRY
+// ===========================================
+
+const form = document.getElementById("reservationForm");
+const statusText = document.getElementById("formStatus");
+const dateInput = document.getElementById("reservationDate");
+let lastSelectedChannel = "whatsapp";
+
+form.querySelectorAll('button[type="submit"]').forEach(button => {
+  button.addEventListener("click", () => {
+    if (button.dataset.channel) lastSelectedChannel = button.dataset.channel;
+  });
+});
+
+const today = new Date();
+const localToday = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
+
+dateInput.min = localToday;
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const date = dateInput.value;
+  const guests = document.getElementById("guestCount").value;
+  const requests = document.getElementById("specialRequests").value.trim();
+
+  if (!name || !phone || !date || !guests) {
+    statusText.textContent = "Please complete all required fields.";
+    return;
+  }
+
+  const channel =
+    (event.submitter && event.submitter.dataset.channel) ||
+    lastSelectedChannel ||
+    "whatsapp";
+
+  const message =
+`RESERVATION ENQUIRY - ${BUSINESS.name}
+
+Name: ${name}
+Phone: ${phone}
+Date: ${date}
+Guests: ${guests}
+
+Special requests:
+${requests || "None"}
+
+Please confirm availability.`;
+
+  if (channel === "whatsapp") {
+    if (!whatsappConfigured) {
+      statusText.textContent =
+        "WhatsApp enquiries are disabled in this demo. Add the real business number and turn demoMode off before publishing.";
+      return;
+    }
+
+    const url =
+      "https://wa.me/" + BUSINESS.whatsapp +
+      "?text=" + encodeURIComponent(message);
+
+    statusText.textContent =
+      "Review your enquiry in WhatsApp and press Send.";
+
+    const opened = window.open(url, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      statusText.textContent =
+        "Your browser blocked the new tab. Allow pop-ups or use the email option.";
+    }
+
+  } else if (channel === "email") {
+    if (!emailConfigured) {
+      statusText.textContent =
+        "Email enquiries are disabled in this demo. Add the real business email and turn demoMode off before publishing.";
+      return;
+    }
+
+    const url =
+      "mailto:" + BUSINESS.email +
+      "?subject=" + encodeURIComponent("Reservation Enquiry - " + BUSINESS.name) +
+      "&body=" + encodeURIComponent(message);
+
+    statusText.textContent =
+      "Review your enquiry in your email application.";
+
+    window.location.href = url;
+  }
+});
+
+// ===========================================
+// 7. FLOATING WHATSAPP CONTACT
+// ===========================================
+
+const whatsappFloat = document.getElementById("whatsappFloat");
+
+if (whatsappConfigured) {
+  whatsappFloat.href =
+    "https://wa.me/" + BUSINESS.whatsapp +
+    "?text=" +
+    encodeURIComponent(
+      "Hello " + BUSINESS.name + ", I would like to make an enquiry."
+    );
+} else {
+  whatsappFloat.hidden = true;
+}
+
+</script>
+
+</body>
+</html>
